@@ -251,6 +251,40 @@ RSpec.describe AcademicCommons::Metrics::UsageStatistics do
         end
       end
 
+      # single-asset items with an uppercase asset id reported zero
+      # downloads because the asset id was not downcased to match the keys
+      # returned by Statistic.event_count.
+      context 'when item has a single asset with an uppercase identifier' do
+        let(:assets_for_item_response) do
+          wrap_solr_response_data(
+            'response' => {
+              'docs' => [
+                { 'id' => open_asset_identifier, 'fedora3_pid_ssi' => open_asset_fedora_pid, 'title_ssi' => 'Second Test Document', 'object_state_ssi' => 'A',
+                  'cul_doi_ssi' => open_asset_identifier, 'genre_ssim' => '', 'publisher_doi_ssi' => '' }
+              ]
+            }
+          )
+        end
+
+        subject(:usage_stats) do
+          described_class.new(
+            solr_params: item_by_author_params, start_date: yesterday.to_date,
+            end_date: yesterday.to_date
+          ).calculate_lifetime.calculate_period.calculate_month_by_month
+        end
+
+        it 'has an uppercase asset identifier' do
+          expect(open_asset_identifier).not_to eq open_asset_identifier.downcase
+        end
+
+        it 'reports downloads for lifetime, period and month' do
+          item = usage_stats.item(item_identifier)
+          expect(item.get_stat(Statistic::DOWNLOAD, :lifetime)).to be 1
+          expect(item.get_stat(Statistic::DOWNLOAD, :period)).to be 1
+          expect(item.get_stat(Statistic::DOWNLOAD, yesterday.strftime('%b %Y'))).to be 1
+        end
+      end
+
       context 'when requesting stats for degree level' do
         subject(:usage_stats) do
           described_class.new(
@@ -437,8 +471,19 @@ RSpec.describe AcademicCommons::Metrics::UsageStatistics do
     end
 
     context 'when item has one asset' do
-      it 'returns only asset' do
-        expect(most_downloaded_asset).to eql open_asset_identifier
+      let(:assets_for_item_response) do
+        wrap_solr_response_data(
+          'response' => {
+            'docs' => [
+              { 'id' => open_asset_identifier, 'fedora3_pid_ssi' => open_asset_fedora_pid, 'title_ssi' => 'Second Test Document', 'object_state_ssi' => 'A',
+                'cul_doi_ssi' => open_asset_identifier, 'genre_ssim' => '', 'publisher_doi_ssi' => '' }
+            ]
+          }
+        )
+      end
+
+      it 'returns only asset, downcased to match summarized statistics keys' do
+        expect(most_downloaded_asset).to eql open_asset_identifier.downcase
       end
     end
 
@@ -470,8 +515,8 @@ RSpec.describe AcademicCommons::Metrics::UsageStatistics do
     end
 
     context 'when item\'s asset has never been downloaded' do
-      it 'returns first asset doi' do
-        expect(most_downloaded_asset).to eql open_asset_identifier
+      it 'returns first asset doi, downcased' do
+        expect(most_downloaded_asset).to eql open_asset_identifier.downcase
       end
     end
   end
