@@ -224,8 +224,12 @@ module AcademicCommons
       # Most downloaded asset over entire lifetime.
       # Eventually may have to reevaluate this for queries that are for a specific
       # time range. For now, we are okay with this assumption.
+      #
+      # Always returns a downcased id (or nil if the item has no assets), because
+      # Statistic.event_count returns downcased keys and
+      # map_download_stats_to_aggregator looks asset ids up in that hash.
       def most_downloaded_asset(doc)
-        asset_ids = doc.assets.map(&:id)
+        asset_ids = doc.assets.map { |asset| asset.id.downcase }
 
         return asset_ids.first if asset_ids.count == 1
 

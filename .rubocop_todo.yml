@@ -591,7 +591,7 @@ RSpec/AnyInstance:
     - 'spec/support/ldap_mock.rb'
 
 # Offense count: 16
-RSpec/Capybara/VisibilityMatcher:
+Capybara/VisibilityMatcher:
   Exclude:
     - 'spec/features/item_page_spec.rb'
     - 'spec/features/upload_spec.rb'
@@ -737,7 +737,7 @@ RSpec/ExampleLength:
 # This cop supports safe autocorrection (--autocorrect).
 # Configuration parameters: Include.
 # Include: spec/factories.rb, spec/factories/**/*.rb, features/support/factories/**/*.rb
-RSpec/FactoryBot/FactoryClassName:
+FactoryBot/FactoryClassName:
   Exclude:
     - 'spec/factories/featured_search.rb'
     - 'spec/factories/user.rb'
