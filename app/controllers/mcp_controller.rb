@@ -21,7 +21,9 @@ class McpController < ActionController::API
     )
     status, headers, body = transport.handle_request(request)
 
-    render(json: body.first, status: status, headers: headers)
+    # render does not accept headers!
+    headers.each { |name, value| response.headers[name] = value }
+    render(json: body.first, status: status)
   end
 
   private
