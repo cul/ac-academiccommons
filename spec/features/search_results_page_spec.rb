@@ -58,8 +58,11 @@ describe 'Search Results Page', type: :feature do
     it 'have facets for authors' do
       click_button 'Author'
       expect(page).to have_css('span.facet-label > a.facet-select', text: 'Carroll, Lewis')
-      # TODO
-      expect(page).to have_css('span.facet-label > a.facet-select', text: 'Weird Old Guys.')
+      expect(page).to have_css('span.facet-label > a.facet-select', text: 'C S Lewis')
+      expect(page).to have_css('span.facet-label > a.facet-select', text: 'Cynthia Erivo')
+      expect(page).to have_css('span.facet-label > a.facet-select', text: 'Pedro Pascal')
+      expect(page).to have_css('span.facet-label > a.facet-select', text: 'Robert Pattinson')
+      expect(page).to have_link 'more'
     end
 
     it 'have facets for academic unit' do

@@ -1,6 +1,6 @@
 import * as Readmore from "readmore-js";
 
-const readmore_elements = [];
+let readmore_elements = [];
 
 const ready = function () {
   readmore_elements = [

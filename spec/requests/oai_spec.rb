@@ -24,7 +24,6 @@ describe 'OAI endpoint', type: :request do
       end
 
       it 'responds with one item' do
-        # TODO
         expect(response_xml).to be_equivalent_to(expected_xml).ignoring_content_of('responseDate')
       end
     end
