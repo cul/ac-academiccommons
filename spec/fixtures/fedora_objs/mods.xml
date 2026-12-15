@@ -20,6 +20,36 @@
             <mods:roleTerm type="text">Author</mods:roleTerm>
         </mods:role>
     </mods:name>
+    <mods:name type="corporate">
+        <mods:namePart>C S Lewis</mods:namePart>
+        <mods:role>
+            <mods:roleTerm type="text">Author</mods:roleTerm>
+        </mods:role>
+    </mods:name>
+    <mods:name type="corporate">
+        <mods:namePart>Sarah Michele Gellar</mods:namePart>
+        <mods:role>
+            <mods:roleTerm type="text">Author</mods:roleTerm>
+        </mods:role>
+    </mods:name>
+    <mods:name type="corporate">
+        <mods:namePart>Pedro Pascal</mods:namePart>
+        <mods:role>
+            <mods:roleTerm type="text">Author</mods:roleTerm>
+        </mods:role>
+    </mods:name>
+    <mods:name type="corporate">
+        <mods:namePart>Robert Pattinson</mods:namePart>
+        <mods:role>
+            <mods:roleTerm type="text">Author</mods:roleTerm>
+        </mods:role>
+    </mods:name>
+    <mods:name type="corporate">
+        <mods:namePart>Cynthia Erivo</mods:namePart>
+        <mods:role>
+            <mods:roleTerm type="text">Author</mods:roleTerm>
+        </mods:role>
+    </mods:name>
     <mods:typeOfResource>text</mods:typeOfResource>
     <mods:genre>Articles</mods:genre>
 

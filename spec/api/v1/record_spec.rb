@@ -7,7 +7,7 @@ describe 'GET /api/v1/record/doi/:doi', type: :request do
     let(:expected_json) do
       {
         'abstract' => 'Background -  Alice is feeling bored and drowsy while sitting on the riverbank with her older sister, who is reading a book with no pictures or conversations.',
-        'author' => ['Carroll, Lewis', 'Weird Old Guys.'],
+        'author' => ['Carroll, Lewis', 'Weird Old Guys.', 'C S Lewis', 'Sarah Michele Gellar', 'Pedro Pascal', 'Robert Pattinson', 'Cynthia Erivo'],
         'columbia_series' => [],
         'created_at' => '2017-09-14T16:31:33Z',
         'date' => '1865',
