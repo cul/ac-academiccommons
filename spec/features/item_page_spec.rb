@@ -146,9 +146,34 @@ describe 'Item Page', type: :feature do
   end
 
   describe 'author section' do
-    it 'displays all authors' do
-      expect(page).to have_content 'Carroll, Lewis'
-      expect(page).to have_content 'Weird Old Guys'
+    context 'when dealing with an item with many authors', js: true do
+      it 'displays all authors' do
+        expect(page).to have_content 'Carroll, Lewis'
+        expect(page).to have_content 'Weird Old Guys'
+        expect(page).to have_link 'View all authors'
+      end
+
+      it 'view all authors button shows all authors' do
+        expect(page).to have_link('View all authors')
+
+        click_link 'View all authors'
+        expect(page).to have_link('View fewer authors')
+        expect(page).to have_content 'Robert Pattinson'
+        expect(page).to have_content 'Sarah Michele Gellar'
+        expect(page).to have_content 'Pedro Pascal'
+        expect(page).to have_content 'Cynthia Erivo'
+        expect(page).to have_link('View fewer authors')
+      end
+
+      it "only renders one 'view all authors button' after navigating away and back" do
+        expect(page).to have_link('View all authors', count: 1)
+
+        click_link 'Carroll, Lewis'          # Turbo navigation away
+        expect(page).to have_current_path(/search/)
+
+        page.go_back                         # Turbo restores from cache
+        expect(page).to have_link('View all authors', count: 1)
+      end
     end
 
     it 'names are clickable links' do

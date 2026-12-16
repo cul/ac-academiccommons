@@ -137,8 +137,8 @@ describe 'GET /api/v1/search', type: :request do
           {
             'id' => '10.7916/ALICE',
             'legacy_id' => 'actest:1',
-            'title' => 'Alice\'s Adventures in Wonderland',
-            'author' => ['Carroll, Lewis', 'Weird Old Guys.'],
+            'title' => "Alice's Adventures in Wonderland",
+            'author' => ['Carroll, Lewis', 'Weird Old Guys.', 'C S Lewis', 'Sarah Michele Gellar', 'Pedro Pascal', 'Robert Pattinson', 'Cynthia Erivo'],
             'abstract' => 'Background -  Alice is feeling bored and drowsy while sitting on the riverbank with her older sister, who is reading a book with no pictures or conversations.',
             'date' => '1865',
             'department' => ['Bucolic Literary Society.'],
@@ -152,7 +152,7 @@ describe 'GET /api/v1/search', type: :request do
           }
         ],
         'facets' => {
-          'author' => { 'Carroll, Lewis' => 1, 'Weird Old Guys.' => 1 },
+          'author' => { 'C S Lewis' => 1, 'Carroll, Lewis' => 1, 'Cynthia Erivo' => 1, 'Pedro Pascal' => 1, 'Robert Pattinson' => 1 },
           'date' => { '1865' => 1 }, 'department' => { 'Bucolic Literary Society.' => 1 },
           'subject' => { 'Bildungsromans' => 1, 'Nonsense literature' => 1, 'Rabbits' => 1, 'Magic' => 1, 'Tea Parties' => 1 },
           'type' => { 'Articles' => 1 }
