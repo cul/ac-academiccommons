@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2026_11_18_165022) do
+ActiveRecord::Schema[8.0].define(version: 2026_12_17_213500) do
   create_table "active_storage_attachments", force: :cascade do |t|
     t.string "name", null: false
     t.string "record_type", null: false
@@ -72,6 +72,7 @@ ActiveRecord::Schema[8.0].define(version: 2026_11_18_165022) do
     t.datetime "updated_at", null: false
     t.string "key", null: false
     t.text "search_fields", null: false
+    t.boolean "has_been_notified", default: false
     t.index ["key"], name: "index_data_feeds_on_key", unique: true
   end
 
@@ -259,7 +260,7 @@ ActiveRecord::Schema[8.0].define(version: 2026_11_18_165022) do
     t.datetime "disabled"
     t.datetime "created_at"
     t.datetime "updated_at"
-    t.index ["authorizable_type", "authorizable_id"], name: "index_tokens_on_authorizable_type_and_authorizable_id", unique: true
+    t.index ["authorizable_type", "authorizable_id", "scope"], name: "idx_on_authorizable_type_authorizable_id_scope_f69531432b", unique: true
     t.index ["scope", "token"], name: "index_tokens_on_scope_and_token"
     t.index ["scope"], name: "index_tokens_on_scope"
     t.index ["token"], name: "index_tokens_on_token", unique: true
