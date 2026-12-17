@@ -10,7 +10,7 @@ describe Admin::SiteConfigurationsController, type: :controller do
   end
 
   describe 'PATCH update' do
-    include_examples 'authorization required' do
+    include_examples 'authorization required', 302 do
       let(:http_request) { patch :update, params: { deposits_enabled: false } }
     end
   end

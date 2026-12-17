@@ -34,9 +34,7 @@ class SiteConfiguration < ApplicationRecord
   end
 
   def self.downloads_message
-    return DOWNLOADS_DISABLED_MESSAGE_DEFAULT if instance.downloads_message == ''
-
-    instance.downloads_message
+    instance.downloads_message.presence || DOWNLOADS_DISABLED_MESSAGE_DEFAULT
   end
 
   def self.deposits_enabled

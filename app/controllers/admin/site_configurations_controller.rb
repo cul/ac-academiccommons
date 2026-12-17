@@ -7,9 +7,10 @@ module Admin
     def update
       if SiteConfiguration.instance.update(site_configuration_params)
         flash[:success] = 'Succesfully updated site option.'
-        render :show, status: :ok
+        # https://turbo.hotwired.dev/handbook/drive#redirecting-after-a-form-submission
+        redirect_to edit_admin_site_configuration_path status: :see_other
       else
-        flash[:error] = 'There was an error updating the site option.'
+        flash.now[:error] = 'There was an error updating the site option.'
         render :show, status: :unprocessable_entity
       end
     end
